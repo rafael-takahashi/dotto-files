@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Toggle dark/light theme for waybar, rofi, ghostty and GTK apps.
+# Toggle dark/light theme for waybar, rofi and GTK apps.
 
 STATE_FILE="$HOME/.local/state/theme-mode"
 CURRENT=$(cat "$STATE_FILE" 2>/dev/null || echo dark)
@@ -8,7 +8,6 @@ CURRENT=$(cat "$STATE_FILE" 2>/dev/null || echo dark)
 # Palettes: copy the chosen one into place.
 cp ~/.config/waybar/colors-$NEW.css ~/.config/waybar/colors.css
 cp ~/.config/rofi/colors-$NEW.rasi ~/.config/rofi/colors.rasi
-cp ~/.config/ghostty/colors-$NEW.ghostty ~/.config/ghostty/colors.ghostty
 
 # GTK apps and browsers.
 if [ "$NEW" = light ]; then

@@ -1,4 +1,5 @@
-config-file = ?colors.ghostty
+theme = light:mine-light,dark:mine-dark
+background-opacity = 0.64
 font-family = JetBrainsMono Nerd Font Propo
 font-size = 14
 window-padding-x = 10
