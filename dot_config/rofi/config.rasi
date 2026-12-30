@@ -8,11 +8,10 @@
 # ----------------------------------------------------- 
 */
 
+@import "colors.rasi"
+
 * {
-    background: rgba(0, 0, 0, 0.64);
-    foreground: #e8eaed;
-    selected:    rgba(200, 200, 200, 0.2);
-      font:       "JetBrainsMono Nerd Font Propo 11";
+    font:       "JetBrainsMono Nerd Font Propo 11";
 }
 
 /* ---- Configuration ---- */

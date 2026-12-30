@@ -301,6 +301,8 @@ hl.bind(mainMod .. " + " .. "N", hl.dsp.exec_cmd("toggle-night-mode"))
 
 hl.bind(mainMod .. " + " .. "L", hl.dsp.exec_cmd("toggle-min-mode"))
 
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "L", hl.dsp.exec_cmd("toggle-light-mode"))
+
 hl.bind(mainMod .. " + " .. "W", hl.dsp.exec_cmd("toggle-waybar"))
 
 -- Region screen recording toggle

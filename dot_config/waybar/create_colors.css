@@ -1,0 +1,7 @@
+@define-color bar_bg rgba(0, 0, 0, 0.64);
+@define-color fg #e8eaed;
+@define-color chip rgba(200, 200, 200, 0.2);
+@define-color chip_hover rgba(150, 150, 150, 0.1);
+@define-color button_hover rgba(0, 0, 0, 0.2);
+@define-color active_bg #e8eaed;
+@define-color active_fg #323d49;

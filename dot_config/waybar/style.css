@@ -1,11 +1,13 @@
+@import "colors.css";
+
 * {
   font-family: 'JetBrainsMono Nerd Font Propo';
   font-size: 13px;
 }
 
 window#waybar {
-  background-color: rgba(0, 0, 0, 0.64);
-  color: #e8eaed;
+  background-color: @bar_bg;
+  color: @fg;
   border-radius: 7px;
 }
 
@@ -20,8 +22,8 @@ button {
 }
 
 button:hover {
-  background: rgba(0, 0, 0, 0.2);
-  box-shadow: inset 0 -1px #e8eaed;
+  background: @button_hover;
+  box-shadow: inset 0 -1px @fg;
 }
 
 #workspaces {
@@ -29,14 +31,14 @@ button:hover {
 }
 
 #workspaces button {
-  background-color: rgba(200, 200, 200, 0.2);
+  background-color: @chip;
   padding: 0 5px;
   margin: 0 3px;
-  color: #e8eaed;
+  color: @fg;
 }
 
 #workspaces button:hover {
-  background: rgba(150, 150, 150, 0.1);
+  background: @chip_hover;
 }
 
 #workspaces button.urgent {
@@ -44,8 +46,8 @@ button:hover {
 }
 
 #workspaces button.active {
-  background-color: #e8eaed;
-  color: #323d49;
+  background-color: @active_bg;
+  color: @active_fg;
 }
 
 #mpd,
@@ -61,11 +63,11 @@ button:hover {
 #clock,
 #network,
 #tray {
-  background-color: rgba(200, 200, 200, 0.2);
+  background-color: @chip;
   margin: 5px 3px;
   padding: 0 7px;
   border-radius: 7px;
-  color: #e8eaed;
+  color: @fg;
 }
 
 #tray {
@@ -84,13 +86,13 @@ button:hover {
 #battery#bat2:hover,
 #clock:hover,
 #network:hover {
-  background: rgba(150, 150, 150, 0.1);
-  box-shadow: inset 0 -1px #e8eaed;
+  background: @chip_hover;
+  box-shadow: inset 0 -1px @fg;
 }
 
 #tray > *:hover {
-  background-color: rgba(0, 0, 0, 0.64);
-  box-shadow: inset 0 -1px #e8eaed;
+  background-color: @bar_bg;
+  box-shadow: inset 0 -1px @fg;
   border-radius: 7px;
   padding: 7px;
 }
