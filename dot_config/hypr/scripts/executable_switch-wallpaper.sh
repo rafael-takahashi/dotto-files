@@ -12,6 +12,22 @@ refresh_cache() {
     done
 }
 
+STATE_FILE="$HOME/.local/state/wallpaper"
+
+# Works for images, GIFs and videos alike.
+apply_wallpaper() {
+    pkill -x mpvpaper
+    setsid mpvpaper -o "no-audio loop panscan=1.0 image-display-duration=inf hwdec=auto-safe" '*' "$1" >/dev/null 2>&1 &
+    mkdir -p "$(dirname "$STATE_FILE")"
+    echo "$1" > "$STATE_FILE"
+}
+
+# Autostart: restore the last wallpaper (default Arch.jpg).
+if [[ "$1" == "--restore" ]]; then
+    apply_wallpaper "$(cat "$STATE_FILE" 2>/dev/null || echo "$WALLPAPER_DIR/Arch.jpg")"
+    exit 0
+fi
+
 if [ ! -s "$CACHE_FILE" ]; then
     refresh_cache
 fi
@@ -31,8 +47,7 @@ SELECTED=$(printf "%s\n" "${NAMES[@]}" | \
 if [ -n "$SELECTED" ]; then
     FILE="${FILE_MAP[$SELECTED]}"
     if [ -n "$FILE" ]; then
-        hyprctl hyprpaper wallpaper eDP-1,"$FILE"
-        hyprctl hyprpaper wallpaper HDMI-A-1,"$FILE"
+        apply_wallpaper "$FILE"
     fi
 fi
 
