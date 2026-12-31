@@ -14,6 +14,7 @@ PACMAN=(
 
     # Audio / media / brightness
     wireplumber pavucontrol playerctl brightnessctl mpv
+    mpd rmpc cava
 
     # Screenshots, recording, clipboard
     grim slurp wf-recorder wl-clipboard libnotify
@@ -45,3 +46,7 @@ if ! command -v yay >/dev/null; then
 fi
 
 yay -S --needed "${AUR[@]}"
+
+# Music: mpd runs as a user service, playing ~/Music (client: rmpc)
+mkdir -p ~/.local/state/mpd/playlists
+systemctl --user enable --now mpd
