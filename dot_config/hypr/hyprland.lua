@@ -325,7 +325,7 @@ hl.bind(mainMod .. " + " .. "J", hl.dsp.exec_cmd("okra"))
 
 hl.bind(mainMod .. " + " .. "T", hl.dsp.exec_cmd("ghostty"))
 
-hl.bind(mainMod .. " + " .. "M", hl.dsp.exec_cmd("ghostty -e rmpc"))
+hl.bind(mainMod .. " + " .. "M", hl.dsp.exec_cmd("ghostty -e cava"))
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "Q", hl.dsp.window.close())
 
