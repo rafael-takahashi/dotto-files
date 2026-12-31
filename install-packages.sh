@@ -14,7 +14,7 @@ PACMAN=(
 
     # Audio / media / brightness
     wireplumber pavucontrol playerctl brightnessctl mpv
-    cava
+    cava tmux
 
     # Screenshots, recording, clipboard
     grim slurp wf-recorder wl-clipboard libnotify
