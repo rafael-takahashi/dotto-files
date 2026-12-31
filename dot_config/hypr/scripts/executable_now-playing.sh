@@ -4,10 +4,14 @@
 
 if [ "$1" != "--info" ]; then
     # Always start fresh: drop any leftover session from an earlier run.
-    tmux kill-session -t viz 2>/dev/null
-    exec tmux -f /dev/null new-session -s viz cava \; \
+    tmux -L viz kill-session -t viz 2>/dev/null
+    # Own tmux server (-L viz). The title pane is kept at 1 row, since tmux
+    # otherwise rescales panes proportionally whenever the window is resized.
+    exec tmux -L viz -f /dev/null new-session -s viz cava \; \
         set status off \; \
         set destroy-unattached on \; \
+        set-hook client-resized 'resize-pane -t viz:0.1 -y 1' \; \
+        set-hook client-attached 'resize-pane -t viz:0.1 -y 1' \; \
         set -g default-terminal tmux-256color \; \
         set -ga terminal-features ',*:RGB' \; \
         set pane-border-style 'fg=#7aa2f7' \; \
@@ -16,7 +20,7 @@ fi
 
 tput civis
 printf '\e[?7l'   # no line wrapping
-trap 'tput cnorm; tmux kill-session -t viz 2>/dev/null' EXIT
+trap 'tput cnorm; tmux -L viz kill-session -t viz 2>/dev/null' EXIT
 
 offset=0
 last=""
